@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Bike Sales Sticky Note • Made by Arzan ☠️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-grad-1: #0b1020;
+      --bg-grad-2: #0f1732;
+      --bg-grad-3: #111a3c;
+
+      --card: rgba(255, 255, 255, 0.07);
+      --glass: rgba(255, 255, 255, 0.12);
+      --glass-strong: rgba(255, 255, 255, 0.18);
+
+      --txt: #e7ecf3;
+      --muted: #94a3b8;
+
+      --pri: #6ea8fe;
+      --pri-2: #8b5cf6;
+      --acc: #22c55e;
+
+      --shadow-1: 0 25px 50px -20px rgba(0, 0, 0, .65);
+      --inner-top: inset 0 1px 0 rgba(255, 255, 255, .14);
+
+      --radius-xl: 22px;
+      --radius-l: 16px;
+
+      --pin: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      color: var(--txt);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 12% 0%, rgba(110, 168, 254, 0.18), transparent 52%),
+        radial-gradient(900px 500px at 85% 15%, rgba(139, 92, 246, 0.16), transparent 55%),
+        linear-gradient(140deg, var(--bg-grad-1), var(--bg-grad-2) 48%, var(--bg-grad-3));
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(800px 400px at 20% 90%, rgba(34, 197, 94, .12), transparent 50%),
+          radial-gradient(1000px 600px at 80% 20%, rgba(110, 168, 254, .12), transparent 55%);
+        animation: bgFloat 18s ease-in-out infinite;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      @keyframes bgFloat {
+
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: .9;
+        }
+
+        50% {
+          transform: scale(1.04);
+          opacity: 1;
+        }
+      }
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .04));
+      border: 1px solid var(--glass);
+      border-radius: var(--radius-xl);
+      backdrop-filter: blur(18px) saturate(175%);
+      padding: 22px 18px 26px;
+      position: relative;
+      box-shadow: var(--shadow-1), var(--inner-top);
+      transform-style: preserve-3d;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .card {
+        animation: popIn .7s cubic-bezier(.2, .8, .2, 1);
+      }
+
+      @keyframes popIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px) scale(.98);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 35px 70px -20px rgba(0, 0, 0, .8), var(--inner-top);
+      }
+    }
+
+    .pin {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      translate: -50% 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--pin);
+      box-shadow: 0 10px 20px rgba(239, 68, 68, .45), inset 0 2px 4px rgba(255, 255, 255, .35);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .pin {
+        animation: pinPulse 2.2s ease-in-out infinite;
+      }
+
+      @keyframes pinPulse {
+
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(-2px);
+        }
+      }
+    }
+
+    h2.title {
+      margin: 12px 0 18px;
+      text-align: center;
+      font-family: Poppins, system-ui, sans-serif;
+      font-size: clamp(18px, 2.8vw, 22px);
+      font-weight: 700;
+      letter-spacing: .2px;
+      background: linear-gradient(135deg, var(--pri), var(--pri-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      position: relative;
+    }
+
+    h2.title::after {
+      content: '';
+      display: block;
+      width: 64px;
+      height: 3px;
+      margin: 8px auto 0;
+      background: linear-gradient(90deg, transparent, var(--pri), transparent);
+      border-radius: 999px;
+      opacity: .7;
+    }
+
+    .form-group {
+      margin: 12px 0 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: #d7def0;
+      margin: 0 4px 6px;
+      letter-spacing: .3px;
+      font-weight: 500;
+    }
+
+    select,
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--txt);
+      background: rgba(9, 14, 30, .72);
+      border: 1px solid var(--glass);
+      border-radius: var(--radius-l);
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease, transform .08s ease;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, .3);
+      caret-color: var(--pri);
+    }
+
+    select:hover,
+    input[type="text"]:hover {
+      border-color: var(--glass-strong);
+    }
+
+    select:focus,
+    input[type="text"]:focus {
+      border-color: rgba(110, 168, 254, .6);
+      background: rgba(15, 22, 46, .82);
+      box-shadow: 0 0 0 3px rgba(110, 168, 254, .22), inset 0 2px 5px rgba(0, 0, 0, .35);
+      transform: translateY(-1px);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: var(--radius-l);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      letter-spacing: .4px;
+      transition: transform .12s ease, box-shadow .2s ease, opacity .2s ease;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(.997);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pri), #3b82f6);
+      box-shadow: 0 15px 35px -10px rgba(59, 130, 246, .5), inset 0 1px 0 rgba(255, 255, 255, .24);
+      margin-top: 4px;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 20px 45px -10px rgba(59, 130, 246, .6), inset 0 1px 0 rgba(255, 255, 255, .28);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--glass);
+      color: var(--txt);
+      margin-top: 6px;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, .06);
+      border-color: var(--glass-strong);
+    }
+
+    .btn .ripple {
+      position: absolute;
+      border-radius: 999px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      background: rgba(255, 255, 255, .45);
+      width: 0;
+      height: 0;
+      opacity: .7;
+      mix-blend-mode: overlay;
+      animation: ripple .6s ease-out;
+    }
+
+    @keyframes ripple {
+      from {
+        width: 0;
+        height: 0;
+        opacity: .65;
+      }
+
+      to {
+        width: 450px;
+        height: 450px;
+        opacity: 0;
+      }
+    }
+
+    .status {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 12px;
+      color: #d1fae5;
+      background: rgba(16, 185, 129, .15);
+      border: 1px solid rgba(16, 185, 129, .32);
+      padding: 8px 12px;
+      border-radius: 12px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: .28s ease;
+    }
+
+    .status.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .drawer {
+      display: none;
+      margin-top: 16px;
+      border-top: 1px dashed var(--glass);
+      padding-top: 14px;
+    }
+
+    .list {
+      max-height: 220px;
+      overflow: auto;
+      display: grid;
+      gap: 10px;
+      padding-right: 6px;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, .16) transparent;
+    }
+
+    .list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .list::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, .16);
+      border-radius: 999px;
+    }
+
+    .item {
+      padding: 12px 12px;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid var(--glass);
+      border-radius: 14px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform .12s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .item:hover {
+      transform: translateX(3px);
+      background: rgba(110, 168, 254, .10);
+      border-color: rgba(110, 168, 254, .35);
+      box-shadow: 0 10px 30px -15px rgba(110, 168, 254, .35);
+    }
+
+    .item b {
+      display: inline-block;
+      margin-bottom: 3px;
+      color: #dbeafe;
+    }
+
+    .watermark {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, .55);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      pointer-events: none;
+    }
+
+    .watermark::before {
+      content: "☠️ ";
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .loading {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, .25);
+      border-top-color: #fff;
+      margin-right: 6px;
+      vertical-align: text-bottom;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 18px 14px 22px;
+        max-width: 100%;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      body {
+        padding: 14px;
+      }
+
+      .list {
+        max-height: 200px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card" id="card">
+    <div class="pin"></div>
+    <h2 class="title">Bike Purchase Sticky Note</h2>
+
+    <div class="form-group">
+      <label for="model">Royal Enfield Model</label>
+      <select id="model">
+        <option>Classic 350</option>
+        <option>Bullet 350</option>
+        <option>Hunter 350</option>
+        <option>Meteor 350</option>
+        <option>Goan Classic 350</option>
+        <option>Himalayan 450</option>
+        <option>Guerrilla 450</option>
+        <option>Scram 440</option>
+        <option>Classic 650</option>
+        <option>Interceptor 650</option>
+        <option>Continental GT 650</option>
+        <option>Super Meteor 650</option>
+        <option>Shotgun 650</option>
+        <option>Bear 650</option>
+        <option>Scram 411</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label for="purchase">Purchase Plan</label>
+        <select id="purchase">
+          <option>January</option>
+          <option>February</option>
+          <option selected>March</option>
+          <option>April</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="finance">Finance</label>
+        <select id="finance">
+          <option>YES</option>
+          <option>NO</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- NEW: Existing Bike Yes/No Option -->
+    <div class="form-group">
+      <label for="hasExisting">Do You Have an Existing Bike?</label>
+      <select id="hasExisting">
+        <option>NO</option>
+        <option>YES</option>
+      </select>
+    </div>
+
+    <!-- Existing Bike Brand/Model - Hidden by default -->
+    <div class="form-group" id="existingBikeGroup" style="display: none;">
+      <label for="brand">Existing Bike Brand</label>
+      <select id="brand"></select>
+    </div>
+
+    <div class="form-group" id="existingModelGroup" style="display: none;">
+      <label for="existing">Existing Bike Model</label>
+      <select id="existing"></select>
+    </div>
+
+    <div class="form-group">
+      <label for="locateUs">Dealership Address (City / Pincode)</label>
+      <input id="locateUs" type="text" placeholder="Enter city or pincode" />
+      <div id="dealerList" class="list" style="margin-top:8px;"></div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label for="exchange">Exchange</label>
+        <select id="exchange">
+          <option>YES</option>
+          <option selected>NO</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="testride">Test Ride</label>
+        <select id="testride">
+          <option>YES</option>
+          <option selected>NO</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="copyBtn">Copy Details</button>
+    <button class="btn btn-ghost" id="saveBtn">Save</button>
+    <button class="btn btn-ghost" id="viewBtn">View Records</button>
+    <button class="btn btn-ghost" id="clearBtn">Clear History</button>
+
+    <div class="status" id="status" aria-live="polite"></div>
+
+    <div class="drawer" id="drawer">
+      <div class="list" id="history"></div>
+    </div>
+
+    <div class="watermark">Made by Arzan</div>
+  </div>
+
+  <script>
+    // 🚀 FULL BIKES DATABASE: All major brands & models globally
+    const bikeModels = {
+      "Royal Enfield": [
+        "Classic 350", "Bullet 350", "Hunter 350", "Meteor 350", "Goan Classic 350",
+        "Himalayan 450", "Guerrilla 450", "Scram 440", "Classic 650", "Interceptor 650",
+        "Continental GT 650", "Super Meteor 650", "Shotgun 650", "Bear 650", "Scram 411"
+      ],
+      "TVS": [
+        "Apache RTR 160", "Apache RTR 200 4V", "Ronin", "Raider 125", "NTORQ 125",
+        "Jupiter 125", "Ntorq 125 Race XP", "Apache RR 310", "Apache RTR 200 4V",
+        "Thunderbird 350", "Star City 125", "Apache RTR 200 4V Street Edition"
+      ],
+      "Bajaj": [
+        "Pulsar NS200", "Pulsar N160", "Pulsar NS160", "Pulsar N250", "Dominar 400",
+        "Pulsar RS200", "Pulsar NS125", "Pulsar 125 Neon", "Pulsar 150", "Pulsar 200 NS",
+        "Pulsar 180", "Pulsar 150 DTS-i", "Dominar 250", "Pulsar 200 DS", "Pulsar 180 DTS-i"
+      ],
+      "Honda": [
+        "Shine 125", "Unicorn 160", "Hornet 2.0", "SP 125", "Livo 110", "Activa 6G",
+        "CB200X", "X-Blade", "CB350", "CB125R", "CD 70", "Dream 100", "Splendor X",
+        "Activa 125", "Aviator 125", "Click 110"
+      ],
+      "Yamaha": [
+        "MT-15 V2", "R15 V4", "FZ-S FI V4", "FZS FI V3", "YZF-R15", "Libero G4",
+        "Ray ZR", "Ray ZR 125", "FZ-X", "Fazer 250", "Majesty 250", "X-MAX 125",
+        "MT-03", "YZF-R3", "NMAX 155", "RX King"
+      ],
+      "Hero": [
+        "Splendor", "Splendor Plus", "Xtreme 160R", "Impulse 125", "Hunk 100",
+        "Super Splendor", "Xpulse 200", "Xpulse 200 4V", "Splendor iSmart", "Xpulse 200 XT",
+        "Duke 200", "Duke 390", "Xpulse 200 T", "Karizma XMX"
+      ],
+      "Suzuki": [
+        "Gixxer", "Gixxer SF", "Access 125", "Avenza", "Hayabusa", "GSX-R1000",
+        "GSX-S1000", "V-Strom 250", "V-Strom 650", "Burgman Street", "Burgman 200",
+        "Burgman 400", "V-Strom 1000", "Suzuki Hayabusa"
+      ],
+      "KTM": [
+        "Duke 200", "Duke 390", "Duke 790", "Duke 1290", "Adventure 990", "Adventure 1290",
+        "RC 390", "RC 8C", "Super Duke R", "1290 Super Adventure S", "1290 Super Duke R",
+        "Duke 250", "Adventure 1190"
+      ],
+      "Triumph": [
+        "Street Twin", "Speed Twin", "Bonneville T100", "Bonneville Bobber", "Tiger 900",
+        "Tiger 800", "Rocket 3", "Daytona 675", "Thruxton 900", "Scrambler 1100",
+        "Bonneville 900", "Tiger 1200", "Tiger 1200 Sport"
+      ],
+      "Harley-Davidson": [
+        "Street 750", "Street 500", "Iron 883", "Fat Boy", "Softail Standard",
+        "Road Glide", "Sportster S", "Pan America", "Electra Glide", "Breakout",
+        "Low Rider", "LiveWire", "Street Rod", "Road King"
+      ],
+      "BMW Motorrad": [
+        "S1000RR", "S1000R", "R 1250 GS", "R 1250 RT", "F 850 GS", "F 750 GS",
+        "G 310 R", "G 310 GS", "Motorrad C4", "R nineT", "K 1600 GT", "K 1600 B"
+      ],
+      "Ducati": [
+        "Monster 821", "Monster 900", "Diavel 1260", "Panigale V4", "Panigale V2",
+        "Multistrada 1200", "Scrambler 1100", "Supersport 950", "Desmosedici RR",
+        "Streetfighter V4", "Monster 1200", "XDiavel S", "Panigale V4 S"
+      ],
+      "MV Agusta": [
+        "F3 800", "F3 1000", "F4 1000", "Dragster 800", "Turismo Veloce 800",
+        "Brutale 910", "Dragster 1200", "F3 800 RR", "F4 1000 RC", "F4 1200 S"
+      ],
+      "Aprilia": [
+        "Tuono 660", "RSV4 1100", "SR 160", "Tuono 1260", "Rsv4 1100 Factory",
+        "RSV4 1100 ABS", "RSV4 1100 Factory", "Tuono 1100", "RSV4 1100",
+        "RSV4 1100 Factory", "Tuono 1260", "RSV4 1100 ABS"
+      ],
+      "Ninja": [
+        "Ninja 400", "Ninja 650", "Ninja ZX-10R", "Ninja H2", "Ninja ZX-25R",
+        "Ninja 1000", "Ninja 125", "Ninja 300", "Ninja 650", "Ninja 1000 ABS"
+      ],
+      "Kawasaki": [
+        "Ninja 400", "Ninja 650", "Ninja ZX-10R", "Ninja H2", "Ninja ZX-25R",
+        "Ninja 1000", "Ninja 125", "Ninja 300", "Ninja 650", "Ninja 1000 ABS",
+        "Z650", "Z900", "ZX-14R", "Versys 650", "Versys 1000"
+      ],
+      "Benelli": [
+        "Leoncino 500", "Tornado 125", "Benelli Imperiale 400", "Benelli TNT 600",
+        "Benelli TNT 125", "Benelli TNT 135"
+      ],
+      "Indian Motorcycle": [
+        "Chief Classic", "Chieftain", "Dark Horse", "Maverick", "Scout", "Springfield",
+        "Roadmaster", "Sixty", "Fury", "Victory Hammer"
+      ],
+      "Zero Motorcycles": [
+        "Zero SR/F", "Zero S", "Zero D", "Zero FX", "Zero FXS", "Zero SR",
+        "Zero X", "Zero MX", "Zero DS", "Zero DS 3.5"
+      ],
+      "Electric & Other": [
+        "Ola Electric S1 Pro", "Ola Electric S1 Max", "Ola Electric S1 Air",
+        "Ather 450X", "Ather 450X Prime", "Revolt RV400", "Revolt RX 400",
+        "Tork EVO", "Energica Ego Corsa", "KTM Freeride E-Motorcycle"
+      ]
+    };
+
+    const STORAGE_KEY = "bike_sales_records";
+    const statusEl = document.getElementById("status");
+    const drawer = document.getElementById("drawer");
+    const historyEl = document.getElementById("history");
+    const brandSelect = document.getElementById("brand");
+    const existingSelect = document.getElementById("existing");
+    const locateInput = document.getElementById("locateUs");
+    const dealerList = document.getElementById("dealerList");
+
+    // Populate brand dropdown with all brands
+    Object.keys(bikeModels).forEach(b => {
+      const o = document.createElement("option");
+      o.textContent = b;
+      brandSelect.appendChild(o);
+    });
+
+    // Update model list based on selected brand
+    function updateModels() {
+      const selectedBrand = brandSelect.value;
+      existingSelect.innerHTML = "";
+      if (selectedBrand && bikeModels[selectedBrand]) {
+        bikeModels[selectedBrand].forEach(m => {
+          const o = document.createElement("option");
+          o.textContent = m;
+          existingSelect.appendChild(o);
+        });
+      }
+    }
+
+    // Toggle visibility of existing bike fields
+    document.getElementById("hasExisting").addEventListener("change", function () {
+      const hasExisting = this.value === "YES";
+      document.getElementById("existingBikeGroup").style.display = hasExisting ? "block" : "none";
+      document.getElementById("existingModelGroup").style.display = hasExisting ? "block" : "none";
+
+      if (!hasExisting) {
+        brandSelect.value = "";
+        existingSelect.innerHTML = "";
+      }
+    });
+
+    // Event listeners
+    brandSelect.addEventListener("change", updateModels);
+    document.getElementById("hasExisting").addEventListener("change", updateModels);
+
+    function formatText() {
+      return [
+        `MODEL NAME: ${document.getElementById("model").value}`,
+        `PURCHASE PLAN: ${document.getElementById("purchase").value}`,
+        `FINANCE: ${document.getElementById("finance").value}`,
+        `EXISTING BIKE: ${document.getElementById("hasExisting").value === "YES" ?
+          `${document.getElementById("brand").value} ${document.getElementById("existing").value}` : "None"}`,
+        `EXCHANGE PLAN: ${document.getElementById("exchange").value}`,
+        `TEST RIDE: ${document.getElementById("testride").value}`,
+        `DEALERSHIP ADDRESS: ${document.getElementById("locateUs").value}`
+      ].join(",\n");
+    }
+
+    function showStatus(msg, ok = true) {
+      statusEl.textContent = msg;
+      statusEl.style.color = ok ? "#d1fae5" : "#fecaca";
+      statusEl.style.background = ok ? "rgba(16,185,129,.15)" : "rgba(239,68,68,.15)";
+      statusEl.style.borderColor = ok ? "rgba(16,185,129,.32)" : "rgba(239,68,68,.32)";
+      statusEl.classList.add("show");
+      clearTimeout(showStatus._t);
+      showStatus._t = setTimeout(() => statusEl.classList.remove("show"), 1800);
+    }
+
+    function addRipple(e) {
+      const btn = e.currentTarget;
+      const ripple = document.createElement("span");
+      ripple.className = "ripple";
+      const rect = btn.getBoundingClientRect();
+      ripple.style.left = (e.clientX - rect.left) + "px";
+      ripple.style.top = (e.clientY - rect.top) + "px";
+      btn.appendChild(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove());
+    }
+
+    document.querySelectorAll(".btn").forEach(b => b.addEventListener("click", addRipple));
+
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(formatText()).then(() => showStatus("Copied!")).catch(() => showStatus("Copy failed", false));
+    });
+
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      const r = {
+        model: document.getElementById("model").value,
+        purchase: document.getElementById("purchase").value,
+        finance: document.getElementById("finance").value,
+        hasExisting: document.getElementById("hasExisting").value,
+        brand: document.getElementById("brand").value,
+        existing: document.getElementById("existing").value,
+        exchange: document.getElementById("exchange").value,
+        testride: document.getElementById("testride").value,
+        dealer: document.getElementById("locateUs").value,
+        time: new Date().toLocaleString()
+      };
+      const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      arr.unshift(r);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(0, 50)));
+      showStatus("Saved!");
+      renderHistory();
+    });
+
+    document.getElementById("viewBtn").addEventListener("click", () => {
+      drawer.style.display = drawer.style.display === "block" ? "none" : "block";
+      if (drawer.style.display === "block") renderHistory();
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      if (confirm("Clear all records?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        renderHistory();
+        showStatus("History cleared!");
+      }
+    });
+
+    function renderHistory() {
+      const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      historyEl.innerHTML = "";
+      if (!arr.length) {
+        historyEl.innerHTML = "<div class='item muted'>No records</div>";
+        return;
+      }
+      arr.forEach(r => {
+        const d = document.createElement("div");
+        d.className = "item";
+        d.innerHTML = `<b>${r.model}</b>
+          <div class="muted">${r.hasExisting === "YES" ? `${r.brand} ${r.existing}` : "No existing bike"}</div>
+          <div>${r.dealer || "<span class='muted'>No dealer selected</span>"}</div>
+          <div class="muted" style="margin-top:4px;">${r.time}</div>`;
+        d.onclick = () => {
+          document.getElementById("model").value = r.model;
+          document.getElementById("purchase").value = r.purchase;
+          document.getElementById("finance").value = r.finance;
+          document.getElementById("hasExisting").value = r.hasExisting;
+          document.getElementById("brand").value = r.brand;
+          updateModels();
+          document.getElementById("existing").value = r.existing;
+          document.getElementById("exchange").value = r.exchange;
+          document.getElementById("testride").value = r.testride;
+          document.getElementById("locateUs").value = r.dealer;
+          showStatus("Record loaded");
+        };
+        historyEl.appendChild(d);
+      });
+    }
+
+    let map, service;
+    function initDealerFinder() {
+      try {
+        map = new google.maps.Map(document.createElement('div'));
+        service = new google.maps.places.PlacesService(map);
+      } catch (e) {
+        dealerList.innerHTML = "<div class='item muted'>Maps could not load. Please refresh.</div>";
+      }
+    }
+
+    let searchTimer;
+    locateInput.addEventListener("input", () => {
+      clearTimeout(searchTimer);
+      const q = locateInput.value.trim();
+      if (!q) {
+        dealerList.innerHTML = "";
+        return;
+      }
+      dealerList.innerHTML = `<div class="item"><span class="loading"></span>Searching dealers...</div>`;
+      searchTimer = setTimeout(() => searchDealers(q), 500);
+    });
+
+    function searchDealers(query) {
+      if (!service || !query) return;
+      const request = {
+        query: `Royal Enfield showroom ${query}`,
+        fields: ["name", "formatted_address", "geometry"]
+      };
+      service.textSearch(request, (results, status) => {
+        dealerList.innerHTML = "";
+        if (status !== google.maps.places.PlacesServiceStatus.OK || !results || !results.length) {
+          dealerList.innerHTML = "<div class='item muted'>No dealers found</div>";
+          return;
+        }
+        results.forEach(p => {
+          const d = document.createElement("div");
+          d.className = "item";
+          d.innerHTML = `<b>${p.name}</b><div class="muted">${p.formatted_address || ""}</div>`;
+          d.onclick = () => {
+            locateInput.value = `${p.name}, ${p.formatted_address || ""}`;
+            dealerList.innerHTML = "";
+          };
+          dealerList.appendChild(d);
+        });
+      });
+    }
+
+    // Initialize on load
+    renderHistory();
+
+    if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      let raf;
+      document.getElementById("card").addEventListener("mousemove", (e) => {
+        cancelAnimationFrame(raf);
+        const rect = document.getElementById("card").getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        raf = requestAnimationFrame(() => {
+          document.getElementById("card").style.transform = `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg) translateY(-4px)`;
+        });
+      });
+      document.getElementById("card").addEventListener("mouseleave", () => {
+        cancelAnimationFrame(raf);
+        document.getElementById("card").style.transform = "";
+      });
+    }
+  </script>
+
+  <!-- Load Google Maps Places API -->
+  <script async defer
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCb_eIYqj93ZiAqN5AQiyWWn4RsjXjlglQ&libraries=places&callback=initDealerFinder"></script>
+</body>
+
+</html>
